@@ -1,0 +1,26 @@
+# Aspire / Docker Compose API URL. For the API launch profile, use http://localhost:18063.
+@baseUrl = http://localhost:5000
+@accountId = 5ac75fec-23e9-27d1-b660-179eee70003d
+@wagerId = aa6700eb-1a06-483e-9739-d293dc7a9383
+
+### Submit a casino wager
+# Change wagerId for each new wager; reuse it when retrying the same wager.
+POST {{baseUrl}}/api/player/casinowager
+Content-Type: application/json
+
+{
+  "wagerId": "{{wagerId}}",
+  "accountId": "{{accountId}}",
+  "username": "Jay.Bernhard67",
+  "gameName": "Example Casino Game",
+  "provider": "Example Provider",
+  "amount": 125.50,
+  "createdDateTime": "2024-05-04T02:25:05.9906387+02:00"
+}
+
+### Get the player's wagers
+# The consumer processes wagers asynchronously, so a newly accepted wager may not appear immediately.
+GET {{baseUrl}}/api/player/{{accountId}}/casino?page=1&pageSize=10
+
+### Get top spenders
+GET {{baseUrl}}/api/player/topSpenders?count=10

@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "OT.Assessment.App": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:18062;http://localhost:18063"
+    }
+  }
+}
